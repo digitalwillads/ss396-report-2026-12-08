@@ -5,18 +5,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
 <style>
-* { box-sizing:border-box; }
-html { scroll-snap-type:y mandatory; background:#FAFAF7; }
-body { margin:0; --s:1; }
-.page { height:100vh; display:flex; align-items:center; justify-content:center; scroll-snap-align:start; overflow:hidden; background:#FAFAF7; }
-.fit { width:calc(1920px * var(--s)); height:calc(1080px * var(--s)); position:relative; overflow:hidden; flex:none; }
-.fit > section { width:1920px; height:1080px; position:absolute; left:0; top:0; transform:scale(var(--s)); transform-origin:0 0; overflow:hidden; }
-nav { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); display:flex; gap:10px; padding:8px 12px; border-radius:20px; background:rgba(255,255,255,.85); }
-nav a { width:10px; height:10px; border-radius:50%; background:#B9B5AC; }
-nav a.on { background:#191919; }
-@media (max-aspect-ratio:1/1) { html { scroll-snap-type:none; } .page { height:auto; border-bottom:1px solid #DDD; } nav { display:none; } }
-@media print { @page { size:1920px 1080px; margin:0; } body { --s:1 !important; } .page { height:1080px; break-after:page; } nav { display:none; } * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
-
 section { padding:112px 128px 150px; background:#FAFAF7; color:#1B1B1D; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
 h1, h2, h3 { font-family:'Space Grotesk', Arial, sans-serif; margin:0; }
 p { margin:0; }
@@ -75,6 +63,33 @@ td { padding:20px; border-bottom:2px solid #E6E2DA; }
 .small .val { width:170px; }
 .small { gap:16px; }
 .group { font-size:28px; font-weight:600; color:#55565B; margin-top:10px; }
+
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:#FAFAF7; }
+body { --s:1; }
+.page { position:absolute; left:0; right:0; top:0; bottom:40px; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; visibility:hidden; transition:opacity .5s, visibility 0s .5s; }
+.page.active { opacity:1; pointer-events:auto; visibility:visible; transition:opacity .5s; }
+.fit { width:calc(1920px * var(--s)); height:calc(1080px * var(--s)); position:relative; overflow:hidden; flex:none; }
+.fit > section { width:1920px; height:1080px; position:absolute; left:0; top:0; transform:scale(var(--s)); transform-origin:0 0; overflow:hidden; }
+nav { position:fixed; left:0; right:0; bottom:0; height:4px; background:#DDDDDD; }
+nav i { display:block; height:100%; width:0; background:#F1D302; transition:width .4s; }
+.count, .hint { position:fixed; bottom:12px; font:14px Inter, Arial, sans-serif; color:#55565B; }
+.count { right:18px; }
+.hint { left:18px; }
+@media screen and (max-width:1087px), screen and (max-height:611px) {
+  html, body { height:auto; overflow:visible; }
+  .page { position:static; opacity:1; visibility:visible; pointer-events:auto; border-bottom:1px solid #DDDDDD; }
+  nav, .hint, .count { display:none; }
+}
+@media print {
+  @page { size:1920px 1080px; margin:0; }
+  html, body { height:auto; overflow:visible; }
+  body { --s:1 !important; }
+  .page { position:static; opacity:1; visibility:visible; height:1080px; break-after:page; }
+  nav, .hint, .count { display:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+@media (prefers-reduced-motion:reduce) { .page, .page.active, nav i { transition:none; } }
 </style></head><body>
 <div class="page" id="slide-1"><div class="fit"><section id="cover" class="cover">
 <div class="topbar"></div>
@@ -156,13 +171,34 @@ td { padding:20px; border-bottom:2px solid #E6E2DA; }
 <table style="font-size:30px;margin-top:36px"><tr><th style="width:400px">Item</th><th style="width:984px">What to confirm</th><th style="width:280px">Date</th></tr><tr><td style="padding:16px 20px"><b>Holiday promotion</b></td><td style="padding:16px 20px">Still planned? Free shipping + free T‑shirt on orders of $199 or more, free-shipping-eligible products only</td><td style="padding:16px 20px">Dec 10–16</td></tr><tr><td style="padding:16px 20px"><b>Year-end promotion</b></td><td style="padding:16px 20px">Still planned? 10% off orders of $149 or more, discount-eligible products only</td><td style="padding:16px 20px">Dec 26–Jan 3</td></tr><tr><td style="padding:16px 20px"><b>Microsoft verification</b></td><td style="padding:16px 20px">Complete the advertiser identity check so Bing ads keep running</td><td style="padding:16px 20px">By Dec 16</td></tr><tr><td style="padding:16px 20px"><b>Product title data</b></td><td style="padding:16px 20px">What data is Feed Title + Brand + MPN based on?</td><td style="padding:16px 20px">Today</td></tr><tr><td style="padding:16px 20px"><b>Product title test</b></td><td style="padding:16px 20px">OK to test the new titles on 1 feed before all feeds?</td><td style="padding:16px 20px">Today</td></tr><tr><td style="padding:16px 20px"><b>Shopper Approved</b></td><td style="padding:16px 20px">Update: their support is fixing a product ID issue. We followed up December 8</td><td style="padding:16px 20px">Waiting on them</td></tr></table>
 </section>
 </div></div>
-<nav aria-label="Slides"><a href="#slide-1" aria-label="Slide 1"></a><a href="#slide-2" aria-label="Slide 2"></a><a href="#slide-3" aria-label="Slide 3"></a><a href="#slide-4" aria-label="Slide 4"></a><a href="#slide-5" aria-label="Slide 5"></a><a href="#slide-6" aria-label="Slide 6"></a><a href="#slide-7" aria-label="Slide 7"></a><a href="#slide-8" aria-label="Slide 8"></a><a href="#slide-9" aria-label="Slide 9"></a><a href="#slide-10" aria-label="Slide 10"></a></nav>
+<nav><i></i></nav><div class="hint">← → or click to move</div><div class="count"></div>
 <script>
-const pages=[...document.querySelectorAll('.page')],dots=[...document.querySelectorAll('nav a')];
-function fit(){const w=document.documentElement.clientWidth,h=innerHeight;document.body.style.setProperty('--s',w<=h?w/1920:Math.min(w/1920,h/1080));}
-addEventListener('resize',fit);fit();
-let cur=0;
-function mark(){const m=innerHeight/2;cur=Math.max(0,pages.findIndex(p=>{const r=p.getBoundingClientRect();return r.top<=m&&r.bottom>m;}));dots.forEach((d,i)=>d.classList.toggle('on',i===cur));}
-addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
-addEventListener('keydown',e=>{const n=['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0;if(n){e.preventDefault();mark();pages[Math.max(0,Math.min(pages.length-1,cur+n))].scrollIntoView();mark();}});
+const S=[...document.querySelectorAll('.page')],bar=document.querySelector('nav i'),cnt=document.querySelector('.count');
+const PAGE=matchMedia('screen and (max-width:1087px), screen and (max-height:611px)');
+let n=0;
+function fit(){const w=document.documentElement.clientWidth;document.body.style.setProperty('--s',PAGE.matches?w/1920:Math.min(w/1920,(innerHeight-40)/1080));}
+function go(i){
+  n=Math.max(0,Math.min(S.length-1,i));
+  if(PAGE.matches){if(n>0)S[n].scrollIntoView({block:'start'});return;}
+  S.forEach((s,j)=>s.classList.toggle('active',j===n));
+  bar.style.width=((n+1)/S.length*100)+'%';
+  cnt.textContent=(n+1)+' / '+S.length;
+  history.replaceState(null,'','#'+(n+1));
+}
+addEventListener('keydown',e=>{
+  if(PAGE.matches)return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(n+1);}
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(n-1);}
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(S.length-1);
+});
+addEventListener('click',e=>{if(PAGE.matches||e.target.closest('a,button')||String(getSelection()))return;go(e.clientX>innerWidth/3?n+1:n-1);});
+let x0=null;
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(x0!==null&&!PAGE.matches){const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?n+1:n-1);}x0=null;});
+const fromHash=()=>(parseInt((location.hash.match(/[0-9]+/)||[1])[0])||1)-1;
+addEventListener('hashchange',()=>go(fromHash()));
+addEventListener('resize',fit);
+PAGE.addEventListener('change',()=>{fit();go(n);});
+fit();go(fromHash());
 </script></body></html>
