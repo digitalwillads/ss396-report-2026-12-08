@@ -162,6 +162,7 @@ const pages=[...document.querySelectorAll('.page')],dots=[...document.querySelec
 function fit(){const w=document.documentElement.clientWidth,h=innerHeight;document.body.style.setProperty('--s',w<=h?w/1920:Math.min(w/1920,h/1080));}
 addEventListener('resize',fit);fit();
 let cur=0;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=pages.indexOf(e.target);dots.forEach((d,i)=>d.classList.toggle('on',i===cur));}}),{threshold:.6});pages.forEach(p=>io.observe(p));
-addEventListener('keydown',e=>{const n=['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0;if(n){e.preventDefault();pages[Math.max(0,Math.min(pages.length-1,cur+n))].scrollIntoView();}});
+function mark(){const m=innerHeight/2;cur=Math.max(0,pages.findIndex(p=>{const r=p.getBoundingClientRect();return r.top<=m&&r.bottom>m;}));dots.forEach((d,i)=>d.classList.toggle('on',i===cur));}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+addEventListener('keydown',e=>{const n=['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0;if(n){e.preventDefault();mark();pages[Math.max(0,Math.min(pages.length-1,cur+n))].scrollIntoView();mark();}});
 </script></body></html>
