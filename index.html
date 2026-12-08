@@ -76,7 +76,7 @@ nav i { display:block; height:100%; width:0; background:#F1D302; transition:widt
 .count, .hint { position:fixed; bottom:12px; font:14px Inter, Arial, sans-serif; color:#55565B; }
 .count { right:18px; }
 .hint { left:18px; }
-@media screen and (max-width:1087px), screen and (max-height:611px) {
+@media screen and (max-width:700px), screen and (orientation:portrait) {
   html, body { height:auto; overflow:visible; }
   .page { position:static; opacity:1; visibility:visible; pointer-events:auto; border-bottom:1px solid #DDDDDD; }
   nav, .hint, .count { display:none; }
@@ -174,7 +174,7 @@ nav i { display:block; height:100%; width:0; background:#F1D302; transition:widt
 <nav><i></i></nav><div class="hint">← → or click to move</div><div class="count"></div>
 <script>
 const S=[...document.querySelectorAll('.page')],bar=document.querySelector('nav i'),cnt=document.querySelector('.count');
-const PAGE=matchMedia('screen and (max-width:1087px), screen and (max-height:611px)');
+const PAGE=matchMedia('screen and (max-width:700px), screen and (orientation:portrait)');
 let n=0;
 function fit(){const w=document.documentElement.clientWidth;document.body.style.setProperty('--s',PAGE.matches?w/1920:Math.min(w/1920,(innerHeight-40)/1080));}
 function go(i){
